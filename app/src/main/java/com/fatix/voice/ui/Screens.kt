@@ -176,7 +176,7 @@ fun TuneSliders(vm: MainViewModel, s: AppSettings) {
 }
 
 @Composable
-fun PlayerCard(vm: MainViewModel, export: (HistoryItem) -> Unit) {
+fun PlayerCard(vm: MainViewModel, export: (HistoryItem, Boolean) -> Unit) {
     val item = vm.current
     val ctx = LocalContext.current
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant), shape = RoundedCornerShape(20.dp)) {
@@ -210,7 +210,10 @@ fun PlayerCard(vm: MainViewModel, export: (HistoryItem) -> Unit) {
                     OutlinedButton(vm::stop) { Icon(Icons.Filled.Stop, null); Spacer(Modifier.width(4.dp)); Text("Stop") }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton({ export(item) }) { Icon(Icons.Filled.Save, null); Spacer(Modifier.width(6.dp)); Text("Simpan WAV") }
+                    OutlinedButton({ export(item, false) }) { Icon(Icons.Filled.Save, null); Spacer(Modifier.width(6.dp)); Text("WAV") }
+                    OutlinedButton({ export(item, true) }) { Icon(Icons.Filled.Save, null); Spacer(Modifier.width(6.dp)); Text("M4A") }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton({ shareAudio(ctx, item) }) { Icon(Icons.Filled.Share, null); Spacer(Modifier.width(6.dp)); Text("Bagikan") }
                 }
             }
@@ -297,7 +300,8 @@ fun HistoryScreen(vm: MainViewModel) {
                             Row {
                                 IconButton({ vm.play(h); vm.tab = Tab.HOME }) { Icon(Icons.Filled.PlayArrow, "Putar") }
                                 IconButton({ shareAudio(ctx, h) }) { Icon(Icons.Filled.Share, "Bagikan") }
-                                IconButton({ export(h) }) { Icon(Icons.Filled.Save, "Simpan") }
+                                IconButton({ export(h, false) }) { Icon(Icons.Filled.Save, "Simpan WAV") }
+                                TextButton({ export(h, true) }) { Text("M4A") }
                                 IconButton({ vm.delete(h) }) { Icon(Icons.Filled.Delete, "Hapus") }
                             }
                         }
@@ -415,7 +419,7 @@ fun SettingsScreen(vm: MainViewModel) {
 
         SectionCard("Tentang") {
             Text("Fati-X Voice 1.0.0 · com.fatix.voice")
-            Text("Text to Speech online (AI) dan offline. Ekspor WAV.", style = MaterialTheme.typography.bodySmall)
+            Text("Text to Speech online (AI) dan offline. Ekspor WAV dan M4A.", style = MaterialTheme.typography.bodySmall)
         }
     }
     if (confirm) AlertDialog(

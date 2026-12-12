@@ -46,12 +46,20 @@ fun installVoiceData(ctx: Context) {
 }
 
 @Composable
-fun rememberExporter(vm: MainViewModel): (HistoryItem) -> Unit {
+fun rememberExporter(vm: MainViewModel): (HistoryItem, Boolean) -> Unit {
     var pending by remember { mutableStateOf<HistoryItem?>(null) }
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("audio/wav")) { uri ->
+    val wav = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("audio/wav")) { uri ->
         val p = pending
-        if (uri != null && p != null) vm.export(p, uri)
+        if (uri != null && p != null) vm.export(p, uri, false)
         pending = null
     }
-    return { item -> pending = item; launcher.launch("fatix_voice_${item.createdAt}.wav") }
+    val m4a = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("audio/mp4")) { uri ->
+        val p = pending
+        if (uri != null && p != null) vm.export(p, uri, true)
+        pending = null
+    }
+    return { item, isM4a ->
+        pending = item
+        if (isM4a) m4a.launch("fatix_voice_${item.createdAt}.m4a") else wav.launch("fatix_voice_${item.createdAt}.wav")
+    }
 }

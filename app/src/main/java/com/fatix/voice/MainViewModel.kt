@@ -187,12 +187,15 @@ class MainViewModel(private val app: Application) : AndroidViewModel(app) {
     fun applyVolume() { player.volume = settings.value.volume / 100f }
 
     // ---------- file ----------
-    fun export(item: HistoryItem, uri: Uri) {
+    fun export(item: HistoryItem, uri: Uri, m4a: Boolean = false) {
         viewModelScope.launch(Dispatchers.IO) {
+            val tmp = File(app.cacheDir, "export_${System.nanoTime()}.m4a")
             try {
-                app.contentResolver.openOutputStream(uri)?.use { o -> File(item.filePath).inputStream().use { it.copyTo(o) } }
-                notice = "Audio WAV berhasil disimpan."
+                val src = if (m4a) { AacEncoder.encodeToM4a(File(item.filePath), tmp); tmp } else File(item.filePath)
+                app.contentResolver.openOutputStream(uri)?.use { o -> src.inputStream().use { it.copyTo(o) } }
+                notice = if (m4a) "Audio M4A berhasil disimpan." else "Audio WAV berhasil disimpan."
             } catch (e: Exception) { notice = "Gagal menyimpan: ${e.message}" }
+            finally { tmp.delete() }
         }
     }
 

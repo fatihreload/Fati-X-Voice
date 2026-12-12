@@ -11,7 +11,7 @@ Package: `com.fatix.voice` · minSdk 26 · Antarmuka Bahasa Indonesia · Tema Da
 - Pilihan suara + pratinjau (online: katalog Google; offline: suara terpasang di perangkat).
 - Riwayat (Room), putar ulang, bagikan, simpan, hapus satuan/semua (dengan konfirmasi).
 - Dokumen: impor TXT dan PDF berisi teks (PDFBox-Android), kirim ke editor atau langsung dikonversi.
-- Ekspor **WAV** lewat Storage Access Framework. **MP3 belum ada** (sengaja, agar tidak setengah jadi).
+- Ekspor **WAV** dan **M4A (AAC)** lewat Storage Access Framework. **MP3 tidak tersedia** (Android tidak punya encoder MP3 bawaan).
 
 ## Arsitektur
 `tts/TtsProvider` adalah antarmuka provider. Implementasi: `GoogleCloudProvider` (online) dan `AndroidTtsProvider` (offline).
@@ -47,3 +47,7 @@ Untuk memakai logo resmi Anda: Android Studio → *New → Image Asset* dan pili
 ## Catatan
 - Nama suara online mengikuti katalog Google dan dapat berubah. Daftar ada di `tts/Models.kt`.
 - Volume diterapkan pada pemutar, pitch online dikonversi ke semitone, pitch offline sesuai kemampuan mesin TTS.
+
+## Dokumentasi tambahan
+- `docs/ONLINE_SETUP.md`: langkah mengaktifkan mode Online.
+- `docs/RELEASE.md` dan `tools/make-keystore.sh`: APK Release bertanda tangan.
