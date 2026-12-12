@@ -94,13 +94,20 @@ class MainViewModel(private val app: Application) : AndroidViewModel(app) {
     fun setMode(m: Mode) { store.update { it.copy(mode = m) }; if (m == Mode.OFFLINE) refreshOfflineVoices() }
     fun setLang(tag: String) {
         store.update {
-            it.copy(lang = tag, offlineVoice = "",
-                onlineVoice = Catalog.onlineVoices.firstOrNull { v -> v.lang == tag }?.id ?: "")
+            it.copy(
+                lang = tag,
+                onlineVoice = it.voices["ONLINE:$tag"] ?: Catalog.onlineVoices.firstOrNull { v -> v.lang == tag }?.id ?: "",
+                offlineVoice = it.voices["OFFLINE:$tag"] ?: ""
+            )
         }
         refreshOfflineVoices()
     }
     fun selectVoice(v: VoiceInfo) {
-        store.update { if (it.mode == Mode.ONLINE) it.copy(onlineVoice = v.id) else it.copy(offlineVoice = v.id) }
+        store.update {
+            val key = "${it.mode.name}:${it.lang}"
+            val base = if (it.mode == Mode.ONLINE) it.copy(onlineVoice = v.id) else it.copy(offlineVoice = v.id)
+            base.copy(voices = it.voices + (key to v.id))
+        }
     }
     fun update(f: (AppSettings) -> AppSettings) = store.update(f)
 

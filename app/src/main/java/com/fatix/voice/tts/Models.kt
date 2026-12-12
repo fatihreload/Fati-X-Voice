@@ -63,6 +63,8 @@ data class AppSettings(
     val volume: Int = 100,
     val theme: Int = 0, // 0 gelap, 1 terang, 2 ikuti sistem
     val apiKey: String = "",
+    /** Suara pilihan per bahasa dan mode, kunci "MODE:lang" -> id suara. */
+    val voices: Map<String, String> = emptyMap(),
     val baseUrl: String = BuildConfig.DEFAULT_PROXY_URL.ifBlank { GOOGLE_URL }
 )
 
@@ -83,6 +85,7 @@ class SettingsStore(ctx: Context) {
             volume = sp.getInt("volume", d.volume),
             theme = sp.getInt("theme", d.theme),
             apiKey = sp.getString("apiKey", d.apiKey)!!,
+            voices = (sp.getString("voices", "") ?: "").split(';').mapNotNull { e -> e.split('=', limit = 2).takeIf { it.size == 2 && it[0].isNotBlank() }?.let { it[0] to it[1] } }.toMap(),
             baseUrl = sp.getString("baseUrl", d.baseUrl)!!.ifBlank { d.baseUrl }
         )
     }
@@ -95,7 +98,8 @@ class SettingsStore(ctx: Context) {
             .putString("mode", n.mode.name).putString("lang", n.lang)
             .putString("onlineVoice", n.onlineVoice).putString("offlineVoice", n.offlineVoice)
             .putFloat("speed", n.speed).putFloat("pitch", n.pitch).putInt("volume", n.volume)
-            .putInt("theme", n.theme).putString("apiKey", n.apiKey).putString("baseUrl", n.baseUrl)
+            .putInt("theme", n.theme).putString("apiKey", n.apiKey)
+            .putString("voices", n.voices.entries.joinToString(";") { "${it.key}=${it.value}" }).putString("baseUrl", n.baseUrl)
             .apply()
     }
 }

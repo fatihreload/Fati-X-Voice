@@ -8,6 +8,7 @@ Package: `com.fatix.voice` · minSdk 26 · Antarmuka Bahasa Indonesia · Tema Da
 - Pemutar (Media3): Putar / Jeda / Lanjutkan / Stop, progress, durasi.
 - Teks panjang dipecah otomatis per kalimat, lalu audionya digabung berurutan.
 - Speed 0.5–2.0x, Pitch 0.5–2.0, Volume 0–100%.
+- Suara pilihan diingat per bahasa dan per mode (Online/Offline).
 - Pilihan suara + pratinjau (online: katalog Google; offline: suara terpasang di perangkat).
 - Riwayat (Room), putar ulang, bagikan, simpan, hapus satuan/semua (dengan konfirmasi).
 - Dokumen: impor TXT dan PDF berisi teks (PDFBox-Android), kirim ke editor atau langsung dikonversi.
@@ -40,7 +41,10 @@ JDK 17 + Android Studio (Koala+). Buka folder ini, tunggu sync, jalankan **app**
 ### APK Release (opsional)
 Buat keystore sendiri (jangan di-commit), lalu isi GitHub Secrets: `KEYSTORE_BASE64` (`base64 -w0 release.jks`), `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. Jalankan workflow **Build Release APK (signed)**.
 
-## Ikon
+## Ikon dan logo
+Ikon launcher dan logo di aplikasi memakai gambar logo Fati-X Voice (`res/drawable-nodpi/logo_fatix.png`, foreground adaptive `ic_launcher_foreground_img.png`). Ikon Play Store 512px ada di `store/play_store_icon_512.png`.
+
+## Ikon (lama)
 Ikon adaptif (vektor waveform Navy/Biru/Cyan/Ungu) ada di `res/mipmap-anydpi-v26` dan `res/drawable/ic_launcher_foreground.xml`.
 Untuk memakai logo resmi Anda: Android Studio → *New → Image Asset* dan pilih file logo.
 

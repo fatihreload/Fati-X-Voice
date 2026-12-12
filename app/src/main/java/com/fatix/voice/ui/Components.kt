@@ -1,7 +1,7 @@
 package com.fatix.voice.ui
 
 import androidx.compose.animation.core.*
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -14,36 +14,27 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.fatix.voice.R
 import com.fatix.voice.tts.ErrorKind
 import com.fatix.voice.tts.TtsException
 
 @Composable
 fun LogoMark(logoSize: Dp = 40.dp, animate: Boolean = false) {
     val t = rememberInfiniteTransition(label = "logo")
-    val a by t.animateFloat(0.55f, 1f, infiniteRepeatable(tween(650), RepeatMode.Reverse), label = "bars")
-    val heights = listOf(.35f, .6f, .9f, .6f, .35f)
-    val colors = listOf(Blue, Cyan, Purple, Cyan, Blue)
-    Canvas(Modifier.size(logoSize)) {
-        val w = this.size.width
-        val h = this.size.height
-        val bw = w * 0.14f
-        val gap = (w - bw * 5) / 4f
-        heights.forEachIndexed { i, f ->
-            val k = if (animate && i % 2 == 0) a else 1f
-            val bh = h * f * k
-            drawRoundRect(colors[i], Offset(i * (bw + gap), (h - bh) / 2), Size(bw, bh), CornerRadius(bw / 2))
-        }
-    }
+    val pulse by t.animateFloat(0.97f, 1.05f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "pulse")
+    Image(
+        painter = painterResource(R.drawable.logo_fatix),
+        contentDescription = "Logo Fati-X Voice",
+        modifier = Modifier.size(logoSize).scale(if (animate) pulse else 1f)
+    )
 }
 
 @Composable

@@ -89,7 +89,7 @@ fun HomeScreen(vm: MainViewModel) {
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            LogoMark(44.dp, vm.busy)
+            LogoMark(64.dp, vm.busy)
             Spacer(Modifier.width(12.dp))
             Column {
                 Text("Fati-X Voice", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
